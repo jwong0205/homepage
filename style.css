@@ -1,0 +1,270 @@
+/* Jeffrey Wong — personal site. Hand-written, no framework. */
+
+:root {
+  --ink: #1d1d1b;
+  --muted: #5f5e5a;
+  --rule: #dcd9d1;
+  --paper: #fdfcf9;
+  --accent: #1f4b5c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.site-header a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  color: var(--accent);
+}
+
+.site-header .site-name {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+/* Intro */
+
+.intro {
+  padding: 4.5rem 0 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.tagline {
+  margin: 0.75rem 0 2.25rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+.lead {
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+/* Sections */
+
+section[id] {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Research */
+
+.papers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper,
+.timeline {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  column-gap: 1rem;
+}
+
+.paper + .paper {
+  margin-top: 1.75rem;
+}
+
+.year,
+.timeline dt {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.9;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.paper p {
+  margin: 0.3rem 0 0;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.rank {
+  margin-left: 0.25rem;
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.summary {
+  font-size: 1rem;
+}
+
+.more {
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Experience and education */
+
+.timeline {
+  margin: 0;
+  row-gap: 1.1rem;
+}
+
+.timeline dd {
+  margin: 0;
+}
+
+.timeline strong {
+  font-weight: 600;
+}
+
+/* Contact */
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li + li {
+  margin-top: 0.25rem;
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+}
+
+/* Small screens */
+
+@media (max-width: 34rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .intro {
+    padding-top: 3rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .paper,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline dd {
+    margin-top: -1rem;
+  }
+}
+
+@media print {
+  .site-header {
+    position: static;
+  }
+}
